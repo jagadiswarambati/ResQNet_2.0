@@ -14,13 +14,22 @@ export type SidebarItem = {
 
 type SidebarProps = {
   items: SidebarItem[];
+  mobile?: boolean;
 };
 
-export function Sidebar({ items }: SidebarProps) {
+export function Sidebar({
+  items,
+  mobile = false,
+}: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden min-h-screen w-64 border-r bg-sidebar md:flex md:flex-col">
+    <aside
+        className={cn(
+            "min-h-screen w-64 border-r bg-sidebar",
+            mobile ? "flex flex-col" : "hidden md:flex md:flex-col"
+        )}
+        >
 
       {/* Brand */}
       <div className="flex h-16 items-center gap-2 border-b px-6">
