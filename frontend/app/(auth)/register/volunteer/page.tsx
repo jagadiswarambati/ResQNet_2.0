@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,12 +10,40 @@ import {
   Phone,
   UserRound,
 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import {
+  volunteerRegisterSchema,
+  type VolunteerRegisterFormData,
+} from "@/lib/validations/auth";
+
 export default function VolunteerRegisterPage() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<VolunteerRegisterFormData>({
+    resolver: zodResolver(volunteerRegisterSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      skill: "",
+      availability: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  function onSubmit(data: VolunteerRegisterFormData) {
+    console.log("Valid volunteer registration:", data);
+  }
+
   return (
     <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
       {/* Back */}
@@ -41,14 +71,16 @@ export default function VolunteerRegisterPage() {
         </p>
       </div>
 
-      <form className="space-y-6">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-6"
+        noValidate
+      >
         {/* Personal Details */}
         <div className="space-y-4">
-          <p className="text-sm font-semibold">
-            Personal details
-          </p>
+          <p className="text-sm font-semibold">Personal details</p>
 
-          {/* Full Name */}
+          {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="name">Full name</Label>
 
@@ -60,8 +92,16 @@ export default function VolunteerRegisterPage() {
                 type="text"
                 placeholder="Enter your full name"
                 className="pl-10"
+                aria-invalid={!!errors.name}
+                {...register("name")}
               />
             </div>
+
+            {errors.name && (
+              <p className="text-sm text-destructive">
+                {errors.name.message}
+              </p>
+            )}
           </div>
 
           {/* Email */}
@@ -76,8 +116,16 @@ export default function VolunteerRegisterPage() {
                 type="email"
                 placeholder="you@example.com"
                 className="pl-10"
+                aria-invalid={!!errors.email}
+                {...register("email")}
               />
             </div>
+
+            {errors.email && (
+              <p className="text-sm text-destructive">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           {/* Phone */}
@@ -92,18 +140,24 @@ export default function VolunteerRegisterPage() {
                 type="tel"
                 placeholder="+91 98765 43210"
                 className="pl-10"
+                aria-invalid={!!errors.phone}
+                {...register("phone")}
               />
             </div>
+
+            {errors.phone && (
+              <p className="text-sm text-destructive">
+                {errors.phone.message}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Volunteer Profile */}
         <div className="space-y-4 border-t pt-6">
-          <p className="text-sm font-semibold">
-            Volunteer profile
-          </p>
+          <p className="text-sm font-semibold">Volunteer profile</p>
 
-          {/* Primary Skill */}
+          {/* Skill */}
           <div className="space-y-2">
             <Label htmlFor="skill">Primary skill</Label>
 
@@ -113,41 +167,33 @@ export default function VolunteerRegisterPage() {
               <select
                 id="skill"
                 defaultValue=""
+                aria-invalid={!!errors.skill}
+                {...register("skill")}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 pl-10 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <option value="" disabled>
                   Select your primary skill
                 </option>
 
-                <option value="first-aid">
-                  First Aid
-                </option>
-
-                <option value="medical">
-                  Medical Support
-                </option>
-
-                <option value="search-rescue">
-                  Search & Rescue
-                </option>
-
-                <option value="transport">
-                  Transportation
-                </option>
-
+                <option value="first-aid">First Aid</option>
+                <option value="medical">Medical Support</option>
+                <option value="search-rescue">Search & Rescue</option>
+                <option value="transport">Transportation</option>
                 <option value="food-relief">
                   Food & Relief Distribution
                 </option>
-
                 <option value="communication">
                   Communication Support
                 </option>
-
-                <option value="general">
-                  General Volunteer
-                </option>
+                <option value="general">General Volunteer</option>
               </select>
             </div>
+
+            {errors.skill && (
+              <p className="text-sm text-destructive">
+                {errors.skill.message}
+              </p>
+            )}
           </div>
 
           {/* Availability */}
@@ -160,41 +206,33 @@ export default function VolunteerRegisterPage() {
               <select
                 id="availability"
                 defaultValue=""
+                aria-invalid={!!errors.availability}
+                {...register("availability")}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 pl-10 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <option value="" disabled>
                   Select availability
                 </option>
 
-                <option value="available">
-                  Available Now
-                </option>
-
-                <option value="weekdays">
-                  Weekdays
-                </option>
-
-                <option value="weekends">
-                  Weekends
-                </option>
-
-                <option value="emergency">
-                  Emergency Call Only
-                </option>
-
-                <option value="flexible">
-                  Flexible
-                </option>
+                <option value="available">Available Now</option>
+                <option value="weekdays">Weekdays</option>
+                <option value="weekends">Weekends</option>
+                <option value="emergency">Emergency Call Only</option>
+                <option value="flexible">Flexible</option>
               </select>
             </div>
+
+            {errors.availability && (
+              <p className="text-sm text-destructive">
+                {errors.availability.message}
+              </p>
+            )}
           </div>
         </div>
 
         {/* Security */}
         <div className="space-y-4 border-t pt-6">
-          <p className="text-sm font-semibold">
-            Account security
-          </p>
+          <p className="text-sm font-semibold">Account security</p>
 
           {/* Password */}
           <div className="space-y-2">
@@ -208,8 +246,21 @@ export default function VolunteerRegisterPage() {
                 type="password"
                 placeholder="Create a password"
                 className="pl-10"
+                aria-invalid={!!errors.password}
+                {...register("password")}
               />
             </div>
+
+            {errors.password && (
+              <p className="text-sm text-destructive">
+                {errors.password.message}
+              </p>
+            )}
+
+            <p className="text-xs leading-5 text-muted-foreground">
+              Use at least 8 characters with uppercase, lowercase, and a
+              number.
+            </p>
           </div>
 
           {/* Confirm Password */}
@@ -226,8 +277,16 @@ export default function VolunteerRegisterPage() {
                 type="password"
                 placeholder="Enter password again"
                 className="pl-10"
+                aria-invalid={!!errors.confirmPassword}
+                {...register("confirmPassword")}
               />
             </div>
+
+            {errors.confirmPassword && (
+              <p className="text-sm text-destructive">
+                {errors.confirmPassword.message}
+              </p>
+            )}
           </div>
         </div>
 
