@@ -1,0 +1,110 @@
+import type { Assignment } from "@/types/volunteer-ops";
+
+export const mockAssignments: Assignment[] = [
+  {
+    id: "asn-501",
+    missionTitle: "Evacuation support — Musi riverbank colony",
+    incidentId: "inc-1001",
+    incidentTitle: "Flash flooding — Musi riverbank colony",
+    volunteerId: "vol-001",
+    volunteerName: "Ananya Rao",
+    status: "in_progress",
+    severity: "critical",
+    location: { lat: 17.36, lng: 78.49, address: "Musi Riverbank Colony", city: "Hyderabad" },
+    assignedAt: "2026-08-04T04:30:00Z",
+    dueAt: "2026-08-04T10:00:00Z",
+    instructions:
+      "Coordinate with the local ward officer to evacuate households in blocks A–D. Prioritize elderly residents and families with infants. Report headcount every 30 minutes.",
+    requiredSkills: ["search_rescue", "first_aid"],
+    checklist: [
+      { id: "c1", label: "Confirm evacuation route with control room", done: true },
+      { id: "c2", label: "Set up temporary assembly point", done: true },
+      { id: "c3", label: "Evacuate block A", done: true },
+      { id: "c4", label: "Evacuate block B", done: false },
+      { id: "c5", label: "Evacuate block C", done: false },
+      { id: "c6", label: "Evacuate block D", done: false },
+    ],
+    notes: "Water level rising roughly 2cm every 15 minutes. Requesting additional boat support.",
+  },
+  {
+    id: "asn-502",
+    missionTitle: "Medical triage — Musi riverbank colony",
+    incidentId: "inc-1001",
+    incidentTitle: "Flash flooding — Musi riverbank colony",
+    volunteerId: "vol-005",
+    volunteerName: "Priya Nair",
+    status: "in_progress",
+    severity: "critical",
+    location: { lat: 17.361, lng: 78.491, address: "Musi Riverbank Colony", city: "Hyderabad" },
+    assignedAt: "2026-08-04T04:35:00Z",
+    dueAt: "2026-08-04T10:00:00Z",
+    instructions: "Set up a first-aid station at the assembly point. Triage incoming evacuees and flag urgent cases.",
+    requiredSkills: ["medical", "first_aid"],
+    checklist: [
+      { id: "c1", label: "Set up first-aid station", done: true },
+      { id: "c2", label: "Stock medical kit from resource pool", done: true },
+      { id: "c3", label: "Begin triage", done: false },
+    ],
+  },
+  {
+    id: "asn-503",
+    missionTitle: "Fire perimeter safety — Secunderabad market",
+    incidentId: "inc-1002",
+    incidentTitle: "Building fire — Secunderabad market complex",
+    volunteerId: "vol-005",
+    volunteerName: "Priya Nair",
+    status: "pending",
+    severity: "high",
+    location: { lat: 17.4399, lng: 78.4983, address: "Secunderabad Market", city: "Secunderabad" },
+    assignedAt: "2026-08-04T05:25:00Z",
+    dueAt: "2026-08-04T08:00:00Z",
+    instructions: "Assist fire department with crowd control and keep the safety perimeter clear.",
+    requiredSkills: ["communications"],
+    checklist: [],
+  },
+  {
+    id: "asn-504",
+    missionTitle: "Power restoration liaison — Kukatpally",
+    incidentId: "inc-1005",
+    incidentTitle: "Power outage — Kukatpally sector 5",
+    volunteerId: "vol-004",
+    volunteerName: "Vikram Singh",
+    status: "completed",
+    severity: "medium",
+    location: { lat: 17.49, lng: 78.4, address: "Kukatpally Sector 5", city: "Hyderabad" },
+    assignedAt: "2026-08-03T20:15:00Z",
+    dueAt: "2026-08-04T00:00:00Z",
+    completedAt: "2026-08-03T23:40:00Z",
+    instructions: "Coordinate backup generators for households with medical equipment dependency.",
+    requiredSkills: ["logistics", "communications"],
+    checklist: [
+      { id: "c1", label: "Identify affected medical-dependent households", done: true },
+      { id: "c2", label: "Deploy backup generators", done: true },
+      { id: "c3", label: "Confirm power restoration", done: true },
+    ],
+  },
+  {
+    id: "asn-505",
+    missionTitle: "Road accident response — NH44 bypass",
+    incidentId: "inc-1003",
+    incidentTitle: "Road accident — NH44 bypass",
+    volunteerId: "vol-002",
+    volunteerName: "Rahul Menon",
+    status: "pending",
+    severity: "high",
+    location: { lat: 17.5, lng: 78.4, address: "NH44 Bypass", city: "Hyderabad" },
+    assignedAt: "2026-08-04T04:00:00Z",
+    dueAt: "2026-08-04T07:00:00Z",
+    instructions: "Assist with traffic diversion and transport of minor-injury cases to the nearest facility.",
+    requiredSkills: ["driving", "first_aid"],
+    checklist: [],
+  },
+];
+
+export function getAssignmentsForVolunteer(volunteerId: string): Assignment[] {
+  return mockAssignments.filter((a) => a.volunteerId === volunteerId);
+}
+
+export function getAssignmentById(id: string): Assignment | undefined {
+  return mockAssignments.find((a) => a.id === id);
+}
